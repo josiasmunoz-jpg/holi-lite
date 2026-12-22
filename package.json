@@ -8,7 +8,7 @@
   "scripts": {
     "start": "electron . --ventana",
     "probar": "node probar.js",
-    "windows": "electron-packager . \"Escuadron Albatros\" --platform=win32 --arch=x64 --icon=escritorio/icono.ico --out=dist --overwrite --asar --ignore=\"^/(dist|probar.js|package-lock.json)\""
+    "windows": "electron-packager . \"Escuadron Albatros\" --platform=win32 --arch=x64 --icon=escritorio/icono.ico --out=dist --overwrite --asar --ignore=\"^/(dist|probar.js|package-lock.json|README.md|.github|.git)($|/)\""
   },
   "devDependencies": {
     "@electron/packager": "20.3.1",

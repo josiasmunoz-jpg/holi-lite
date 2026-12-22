@@ -1,10 +1,9 @@
 # Arma Escuadrón Albatros para Windows y lo deja como descarga en la pestaña Actions.
-# No crea un release a propósito: Holi busca su actualización en el último release del repositorio.
+# Ojo: no crear releases aquí mientras alguien use Holi Lite instalado, porque busca su actualización en el último release.
 name: Juego para Windows
 
 on:
   push:
-    paths: ["juego/**", ".github/workflows/juego.yml"]
   workflow_dispatch:
 
 permissions:
@@ -13,9 +12,6 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
-    defaults:
-      run:
-        working-directory: juego
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,5 +22,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: EscuadronAlbatros-Windows
-          path: juego/dist/Escuadron Albatros-win32-x64
+          path: dist/Escuadron Albatros-win32-x64
           retention-days: 90
