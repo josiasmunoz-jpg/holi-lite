@@ -1,0 +1,30 @@
+# Arma Escuadrón Albatros para Windows y lo deja como descarga en la pestaña Actions.
+# No crea un release a propósito: Holi busca su actualización en el último release del repositorio.
+name: Juego para Windows
+
+on:
+  push:
+    paths: ["juego/**", ".github/workflows/juego.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: juego
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm run windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EscuadronAlbatros-Windows
+          path: juego/dist/Escuadron Albatros-win32-x64
+          retention-days: 90

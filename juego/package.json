@@ -1,0 +1,17 @@
+{
+  "name": "escuadron-albatros",
+  "productName": "Escuadron Albatros",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Escuadrón Albatros, juego de aviones en pixel art",
+  "main": "escritorio/main.js",
+  "scripts": {
+    "start": "electron . --ventana",
+    "probar": "node probar.js",
+    "windows": "electron-packager . \"Escuadron Albatros\" --platform=win32 --arch=x64 --icon=escritorio/icono.ico --out=dist --overwrite --asar --ignore=\"^/(dist|probar.js|package-lock.json)\""
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.8.2"
+  }
+}
